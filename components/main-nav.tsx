@@ -18,19 +18,19 @@ export function MainNav({
         Dashboard
       </Link>
       <Link
-        href="/examples/dashboard"
+        href="/performance"
         className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
       >
         Performance
       </Link>
       <Link
-        href="/examples/dashboard"
+        href="/foil"
         className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
       >
         Foil
       </Link>
       <Link
-        href="/examples/dashboard"
+        href="/downtime"
         className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
       >
         Downtime

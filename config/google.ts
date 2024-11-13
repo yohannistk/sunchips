@@ -14,7 +14,7 @@ async function _getGoogleSheetClient() {
   });
 }
 
-async function readGoogleSheet(tabName: string) {
+export async function readGoogleSheet(tabName: string) {
   const googleSheetClient = await _getGoogleSheetClient();
   const res = await googleSheetClient.spreadsheets.values.get({
     spreadsheetId: process.env.GOOGLE_SHEET_ID,
