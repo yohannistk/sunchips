@@ -2,17 +2,27 @@ import DateRangeFillter from "@/components/data-range-fillter";
 import { ckeckDate } from "@/helpers";
 import React from "react";
 
-const Performance = async ({
-  searchParams: { endDate, startDate },
-}: {
-  searchParams: { startDate: string; endDate: string };
-}) => {
+interface SearchParams {
+  startDate: string;
+  endDate: string;
+}
+
+interface PageProps {
+  searchParams: Promise<SearchParams>;
+}
+
+const Performance = async ({ searchParams }: PageProps) => {
+  const params = await searchParams;
+  const { startDate, endDate } = params;
+
   if (!startDate || !endDate) {
     return (
       <div className="flex flex-col gap-5">
         <DateRangeFillter />
         <div className="flex-1 flex items-center justify-center">
-          <p className="text-muted-foreground">Please select a date fillter</p>
+          <p className="text-muted-foreground mb-3">
+            Please select a date fillter
+          </p>
         </div>
       </div>
     );
