@@ -1,5 +1,6 @@
 import _ from "lodash";
 import { Performance } from "./types";
+import { isValid, parse } from "date-fns";
 
 export const formatData = (data: string[][]) => {
   const headers = data[0];
@@ -11,6 +12,12 @@ export const formatData = (data: string[][]) => {
     return obj;
   });
   return formattedData;
+};
+
+export const ckeckDate = (date: string) => {
+  const parsedDate = parse(date, "yyyy-MM-dd", new Date());
+  const isCorrectFormatAndValid = isValid(parsedDate);
+  return isCorrectFormatAndValid;
 };
 
 export const fillterUsingDate = (
