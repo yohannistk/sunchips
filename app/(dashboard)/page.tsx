@@ -14,6 +14,19 @@ export default async function DashboardPage() {
     totalOutputForCurrentMonth,
     machineEfficiency,
   }: DashboardOutputData = await getDashBoardData();
+  const chakalakaOutput = totalOutputByFlavor.find(
+    (flavor) => flavor.flavor === "Chakalaka"
+  );
+  const formattedChakalakaOutput = chakalakaOutput
+    ? chakalakaOutput.totalOutput.toLocaleString()
+    : "N/A";
+  const masalaOutput = totalOutputByFlavor.find(
+    (flavor) => flavor.flavor == "Masala"
+  );
+  const formattedmasalaOutput = masalaOutput
+    ? masalaOutput.totalOutput.toLocaleString()
+    : "N/A";
+
   return (
     <div className="flex-1 space-y-4 p-8 pt-6">
       <div className="flex items-center justify-between space-y-2">
@@ -53,10 +66,7 @@ export default async function DashboardPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              {totalOutputByFlavor
-                .find((flavor) => flavor.flavor == "Chakalaka")
-                ?.totalOutput.toLocaleString()}
-              Kg
+              {formattedChakalakaOutput} Kg
             </div>
             <p className="text-xs text-muted-foreground">
               +180.1% from last month
@@ -69,12 +79,7 @@ export default async function DashboardPage() {
             <SigmaIcon />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
-              {totalOutputByFlavor
-                .find((flavor) => flavor.flavor == "Masala")
-                ?.totalOutput.toLocaleString()}
-              Kg
-            </div>
+            <div className="text-2xl font-bold">{formattedmasalaOutput} Kg</div>
             <p className="text-xs text-muted-foreground">
               +19% from last month
             </p>
