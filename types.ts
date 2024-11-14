@@ -12,7 +12,10 @@ export type Performance = {
 
 export interface DashboardOutputData {
   totalOutput: number;
-  totalOutputForCurrentMonth: number;
+  totalOutputForCurrentMonth: {
+    totalOutput: number;
+    percentageChange: number;
+  };
   totalOutputByFlavor: {
     flavor: string;
     totalOutput: number;

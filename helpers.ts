@@ -2,6 +2,50 @@ import _ from "lodash";
 import { Performance } from "./types";
 import { isValid, parse } from "date-fns";
 
+export const fillterLastMonthData = (formattedData: Performance[]) => {
+  const currentDate = new Date();
+  const currentMonth = currentDate.getMonth();
+  const currentYear = currentDate.getFullYear();
+  const lastMonth = currentMonth === 0 ? 11 : currentMonth - 1;
+  // Filter data for the current month
+  const lastMonthData = _.filter(formattedData, (item: Performance) => {
+    const itemDate = new Date(item.Date);
+    return (
+      itemDate.getMonth() === lastMonth &&
+      itemDate.getFullYear() === currentYear
+    );
+  });
+  return lastMonthData;
+};
+
+export const fillterThisMonthData = (formattedData: Performance[]) => {
+  const currentDate = new Date();
+  const currentMonth = currentDate.getMonth();
+  const currentYear = currentDate.getFullYear();
+  // Filter data for the current month
+  const currentMonthData = _.filter(formattedData, (item: Performance) => {
+    const itemDate = new Date(item.Date);
+    return (
+      itemDate.getMonth() === currentMonth &&
+      itemDate.getFullYear() === currentYear
+    );
+  });
+  return currentMonthData;
+};
+
+export const generateDateRange = (startDate: string, endDate: string) => {
+  const start = new Date(startDate);
+  const end = new Date(endDate);
+
+  const dateArray = [];
+  while (start <= end) {
+    dateArray.push(start.toISOString().split("T")[0]);
+    start.setDate(start.getDate() + 1);
+  }
+
+  return dateArray;
+};
+
 export const formatData = (data: string[][]) => {
   const headers = data[0];
   const formattedData = data.slice(1).map((row) => {

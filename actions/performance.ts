@@ -1,8 +1,14 @@
 "use server";
 
 import { readGoogleSheet } from "@/config/google";
-import { formatData } from "@/helpers";
 import { Performance } from "@/types";
+import {
+  fillterLastMonthData,
+  fillterThisMonthData,
+  fillterUsingDate,
+  formatData,
+  generateDateRange,
+} from "@/helpers";
 import _ from "lodash";
 
 const getTotalOutput = (formattedData: Performance[]) => {
@@ -12,21 +18,19 @@ const getTotalOutput = (formattedData: Performance[]) => {
   return totalOutput;
 };
 const getTotalOutputForCurrentMonth = (formattedData: Performance[]) => {
-  const currentDate = new Date();
-  const currentMonth = currentDate.getMonth() + 1;
-  const currentYear = currentDate.getFullYear();
-  // Filter data for the current month
-  const currentMonthData = _.filter(formattedData, (item: Performance) => {
-    const itemDate = new Date(item.Date);
-    return (
-      itemDate.getMonth() + 1 === currentMonth &&
-      itemDate.getFullYear() === currentYear
-    );
-  });
+  const currentMonthData = fillterThisMonthData(formattedData);
+  const lastMonthData = fillterLastMonthData(formattedData);
+  const lastMonthTotalOutput = _.sumBy(lastMonthData, (row) =>
+    parseInt(row["Actual Output"])
+  );
   const totalOutput = _.sumBy(currentMonthData, (row) =>
     parseInt(row["Actual Output"])
   );
-  return totalOutput;
+  console.log(lastMonthTotalOutput);
+  console.log(totalOutput);
+  const percentageChange =
+    ((totalOutput - lastMonthTotalOutput) / lastMonthTotalOutput) * 100;
+  return { totalOutput, percentageChange };
 };
 
 const getTotalOutputBySku = (formattedData: Performance[]) => {
@@ -40,17 +44,8 @@ const getTotalOutputBySku = (formattedData: Performance[]) => {
 };
 
 const getTotalOutputBySkuForCurrentMonth = (formattedData: Performance[]) => {
-  const currentDate = new Date();
-  const currentMonth = currentDate.getMonth() + 1;
-  const currentYear = currentDate.getFullYear();
-  // Filter data for the current month
-  const currentMonthData = _.filter(formattedData, (item: Performance) => {
-    const itemDate = new Date(item.Date);
-    return (
-      itemDate.getMonth() + 1 === currentMonth &&
-      itemDate.getFullYear() === currentYear
-    );
-  });
+  const currentMonthData = fillterThisMonthData(formattedData);
+
   const groupedBySku = _.groupBy(currentMonthData, "Sku");
   const skuOutputs = _.mapValues(groupedBySku, (skuData) => ({
     Sku: skuData[0]["Sku"],
@@ -59,6 +54,7 @@ const getTotalOutputBySkuForCurrentMonth = (formattedData: Performance[]) => {
   const listOfObjects = _.values(skuOutputs);
   return listOfObjects;
 };
+
 const getTotalOutputByFlavor = (formattedData: Performance[]) => {
   const groupedByFlavor = _.groupBy(formattedData, "Flavor");
   const flavorOutputs = _.mapValues(groupedByFlavor, (flavorData) => ({
@@ -71,17 +67,8 @@ const getTotalOutputByFlavor = (formattedData: Performance[]) => {
 const getTotalOutputByFlavorForCurrentMonth = (
   formattedData: Performance[]
 ) => {
-  const currentDate = new Date();
-  const currentMonth = currentDate.getMonth() + 1;
-  const currentYear = currentDate.getFullYear();
-  // Filter data for the current month
-  const currentMonthData = _.filter(formattedData, (item: Performance) => {
-    const itemDate = new Date(item.Date);
-    return (
-      itemDate.getMonth() + 1 === currentMonth &&
-      itemDate.getFullYear() === currentYear
-    );
-  });
+  const currentMonthData = fillterThisMonthData(formattedData);
+
   const groupedByFlavor = _.groupBy(currentMonthData, "Flavor");
   const flavorOutputs = _.mapValues(groupedByFlavor, (flavorData) => ({
     flavor: flavorData[0]["Flavor"],
@@ -107,17 +94,8 @@ const getTotalOutputByTeamleader = (formattedData: Performance[]) => {
 const getTotalOutputByTeamleaderForTheCurrentMonth = (
   formattedData: Performance[]
 ) => {
-  const currentDate = new Date();
-  const currentMonth = currentDate.getMonth() + 1;
-  const currentYear = currentDate.getFullYear();
-  // Filter data for the current month
-  const currentMonthData = _.filter(formattedData, (item: Performance) => {
-    const itemDate = new Date(item.Date);
-    return (
-      itemDate.getMonth() + 1 === currentMonth &&
-      itemDate.getFullYear() === currentYear
-    );
-  });
+  const currentMonthData = fillterThisMonthData(formattedData);
+
   const groupedByTeamleader = _.groupBy(currentMonthData, "Team Leader");
   const teamleaderOutputs = _.mapValues(
     groupedByTeamleader,
@@ -133,16 +111,7 @@ const getTotalOutputByTeamleaderForTheCurrentMonth = (
 };
 
 const getMachineEfficiencyForCurrentMonth = (formattedData: Performance[]) => {
-  const currentDate = new Date();
-  const currentMonth = currentDate.getMonth() + 1;
-  const currentYear = currentDate.getFullYear();
-  const currentMonthData = _.filter(formattedData, (item) => {
-    const itemDate = new Date(item.Date);
-    return (
-      itemDate.getMonth() + 1 === currentMonth &&
-      itemDate.getFullYear() === currentYear
-    );
-  });
+  const currentMonthData = fillterThisMonthData(formattedData);
   const groupedByMachine = _.groupBy(currentMonthData, "Packaging Machine");
 
   const machineEfficiencies = _.mapValues(groupedByMachine, (machineData) => ({
@@ -158,17 +127,8 @@ const getMachineEfficiencyForCurrentMonth = (formattedData: Performance[]) => {
 };
 
 const outputPerMachineForCurrentMonth = (formattedData: Performance[]) => {
-  const currentDate = new Date();
-  const currentMonth = currentDate.getMonth() + 1;
-  const currentYear = currentDate.getFullYear();
-  // Filter data for the current month
-  const currentMonthData = _.filter(formattedData, (item: Performance) => {
-    const itemDate = new Date(item.Date);
-    return (
-      itemDate.getMonth() + 1 === currentMonth &&
-      itemDate.getFullYear() === currentYear
-    );
-  });
+  const currentMonthData = fillterThisMonthData(formattedData);
+
   const groupedByMachine = _.groupBy(currentMonthData, "Packaging Machine");
   const machineOutputs = _.mapValues(groupedByMachine, (machineData) => ({
     machine: machineData[0]["Packaging Machine"],
@@ -199,5 +159,108 @@ export const getDashBoardData = async () => {
     totalOutputByTeamLeader,
     totalOutputBySku,
     machineEfficiency,
+  };
+};
+
+const getDailyOutput = (
+  formattedData: Performance[],
+  startDate: string,
+  endDate: string
+) => {
+  const allDates = generateDateRange(startDate, endDate);
+  const filltered = fillterUsingDate(formattedData, startDate, endDate);
+  const groupedData = _.groupBy(filltered, "Date");
+  const result = _.mapValues(allDates, (date) => {
+    const dateGroup = groupedData[date];
+    return {
+      date: date,
+      totalActualOutput: dateGroup
+        ? _.sumBy(dateGroup, (row) => parseInt(row["Actual Output"]))
+        : 0,
+    };
+  });
+  const listOfObjects = _.values(result);
+  return listOfObjects;
+};
+
+const getDailyOutputByTeamleader = (
+  formattedData: Performance[],
+  startDate: string,
+  endDate: string
+) => {
+  const filltered = fillterUsingDate(formattedData, startDate, endDate);
+  const groupedByTeamleader = _.groupBy(filltered, "Team Leader");
+  const teamleaderOutputs = _.mapValues(
+    groupedByTeamleader,
+    (teamleaderData) => ({
+      teamLeader: teamleaderData[0]["Team Leader"],
+      totalOutput: _.sumBy(teamleaderData, (row) =>
+        parseInt(row["Actual Output"])
+      ),
+    })
+  );
+  const listOfObjects = _.values(teamleaderOutputs);
+  return listOfObjects;
+};
+const getDailyOutputByMachine = (
+  formattedData: Performance[],
+  startDate: string,
+  endDate: string
+) => {
+  const filltered = fillterUsingDate(formattedData, startDate, endDate);
+  const groupedByMachine = _.groupBy(filltered, "Packaging Machine");
+  const machineOutputs = _.mapValues(groupedByMachine, (machineData) => ({
+    machine: machineData[0]["Packaging Machine"],
+    totalOutput: _.sumBy(machineData, (row) => parseInt(row["Actual Output"])),
+  }));
+  const listOfObjects = _.values(machineOutputs);
+  return listOfObjects;
+};
+
+const getDailyEfficiency = (
+  formattedData: Performance[],
+  startDate: string,
+  endDate: string
+) => {
+  const filltered = fillterUsingDate(formattedData, startDate, endDate);
+
+  const groupedByMachine = _.groupBy(filltered, "Packaging Machine");
+
+  const machineEfficiencies = _.mapValues(groupedByMachine, (machineData) => ({
+    machine: machineData[0]["Packaging Machine"],
+    totalEfficiency: Number(
+      _.meanBy(machineData, (row) =>
+        parseInt(row["Machine Efficiency"])
+      ).toFixed(1)
+    ),
+  }));
+
+  return _.values(machineEfficiencies);
+};
+
+export const getPerformanceData = async (
+  startDate: string,
+  endDate: string
+) => {
+  const machinePerformance = await readGoogleSheet("Machine Performance");
+  const formattedData: Performance[] = formatData(machinePerformance!);
+  const dailyOutput = getDailyOutput(formattedData, startDate, endDate);
+  const dailyOutputByTeamleader = getDailyOutputByTeamleader(
+    formattedData,
+    startDate,
+    endDate
+  );
+  const dailyEfficiency = getDailyEfficiency(formattedData, startDate, endDate);
+  const dailyOutputByMachine = getDailyOutputByMachine(
+    formattedData,
+    startDate,
+    endDate
+  );
+
+  return {
+    dailyOutput,
+    dailyOutputByTeamleader,
+    dailyEfficiency,
+    dailyOutputByMachine,
   };
 };
