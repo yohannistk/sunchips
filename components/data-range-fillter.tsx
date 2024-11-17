@@ -11,7 +11,7 @@ const DateRangeFillter = () => {
   const router = useRouter();
   const [date, setDate] = React.useState<DateRange | undefined>({
     from: new Date(),
-    to: addDays(new Date(), 7),
+    to: new Date(),
   });
   return (
     <div className="flex items-center gap-3">

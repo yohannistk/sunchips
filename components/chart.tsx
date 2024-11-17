@@ -18,10 +18,11 @@ interface Props {
   data: DataItem[];
   xKey: string;
   yKey: string;
-  yFormatter: string;
+  yFormatter?: (value: any) => string;
+  xFormatter?: (value: any) => string;
 }
 
-export function Chart({ data, xKey, yKey, yFormatter }: Props) {
+export function Chart({ data, xKey, yKey, yFormatter, xFormatter }: Props) {
   return (
     <ResponsiveContainer width="100%" height={300}>
       <BarChart data={data}>
@@ -30,6 +31,8 @@ export function Chart({ data, xKey, yKey, yFormatter }: Props) {
           stroke="#888888"
           fontSize={12}
           tickLine={false}
+          tickMargin={10}
+          tickFormatter={xFormatter}
           axisLine={false}
         />
         <YAxis
@@ -38,7 +41,7 @@ export function Chart({ data, xKey, yKey, yFormatter }: Props) {
           tickLine={false}
           axisLine={false}
           tickSize={0}
-          //   tickFormatter={(value) => `${value} ${yFormatter}`}
+          tickFormatter={yFormatter}
         />
         <Tooltip />
         <Bar

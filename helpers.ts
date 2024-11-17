@@ -1,5 +1,5 @@
 import _ from "lodash";
-import { Performance } from "./types";
+import { Downtime, Performance } from "./types";
 import { isValid, parse } from "date-fns";
 
 export const fillterLastMonthData = (formattedData: Performance[]) => {
@@ -69,7 +69,7 @@ export const fillterUsingDate = (
   startDate: string,
   endDate: string
 ) => {
-  const filteredData = _.filter(data, (item) => {
+  const filteredData = _.filter(data, (item: Performance) => {
     const itemDate = new Date(item.Date);
     const start = new Date(startDate);
     const end = new Date(endDate);

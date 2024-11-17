@@ -1,5 +1,5 @@
 import { getDashBoardData } from "@/actions/performance";
-import { Chart } from "@/components/chart";
+import BarChart from "@/components/bar-chart";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DashboardOutputData } from "@/types";
 import { SigmaIcon } from "lucide-react";
@@ -88,66 +88,38 @@ export default async function DashboardPage() {
       </div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
         <div className="col-span-4">
-          <Card>
-            <CardHeader>
-              <CardTitle>Output vs Machine</CardTitle>
-            </CardHeader>
-            <CardContent className="pl-2">
-              <Chart
-                data={outputPerMachine}
-                xKey="machine"
-                yKey="totalOutput"
-                yFormatter={"Kg"}
-              />
-            </CardContent>
-          </Card>
+          <BarChart
+            data={outputPerMachine}
+            xKey="machine"
+            yKey="totalOutput"
+            title={"Output vs Machine"}
+          />
         </div>
         <div className="col-span-3">
-          <Card>
-            <CardHeader>
-              <CardTitle>Output vs Team Leader</CardTitle>
-            </CardHeader>
-            <CardContent className="pl-2">
-              <Chart
-                data={totalOutputByTeamLeader}
-                xKey="teamLeader"
-                yKey="totalOutput"
-                yFormatter={"Kg"}
-              />
-            </CardContent>
-          </Card>
+          <BarChart
+            data={totalOutputByTeamLeader}
+            xKey="teamLeader"
+            yKey="totalOutput"
+            title={"Output vs Team Leader"}
+          />
         </div>
 
         <div className="col-span-4">
-          <Card>
-            <CardHeader>
-              <CardTitle>Machine vs Efficiency</CardTitle>
-            </CardHeader>
-            <CardContent className="pl-2">
-              <Chart
-                data={machineEfficiency}
-                xKey="machine"
-                yKey="totalEfficiency"
-                yFormatter={"Kg"}
-              />
-            </CardContent>
-          </Card>
+          <BarChart
+            data={machineEfficiency}
+            xKey="machine"
+            yKey="totalEfficiency"
+            title={"Machine vs Efficiency"}
+          />
         </div>
 
         <div className="col-span-3">
-          <Card>
-            <CardHeader>
-              <CardTitle>Output vs Sku</CardTitle>
-            </CardHeader>
-            <CardContent className="pl-2">
-              <Chart
-                data={totalOutputBySku}
-                xKey="Sku"
-                yKey="totalOutput"
-                yFormatter={"Kg"}
-              />
-            </CardContent>
-          </Card>
+          <BarChart
+            data={totalOutputBySku}
+            xKey="Sku"
+            yKey="totalOutput"
+            title={"Output vs Sku"}
+          />
         </div>
       </div>
     </div>
