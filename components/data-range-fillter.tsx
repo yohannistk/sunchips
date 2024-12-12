@@ -4,14 +4,19 @@ import React from "react";
 import { CalendarDateRangePicker } from "./ui/date-range-picker";
 import { Button } from "./ui/button";
 import { DateRange } from "react-day-picker";
-import { addDays, format } from "date-fns";
+import { format } from "date-fns";
 import { useRouter } from "next/navigation";
 
-const DateRangeFillter = () => {
+interface Props {
+  from?: string;
+  to?: string;
+}
+
+const DateRangeFillter = (props: Props) => {
   const router = useRouter();
   const [date, setDate] = React.useState<DateRange | undefined>({
-    from: new Date(),
-    to: new Date(),
+    from: props.from ? new Date(props.from) : new Date(),
+    to: props.to ? new Date(props.to) : new Date(),
   });
   return (
     <div className="flex items-center gap-3">

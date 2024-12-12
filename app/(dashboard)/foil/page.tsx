@@ -1,8 +1,6 @@
 import { getDailyFoilConsumption } from "@/actions/foil";
 import BarChart from "@/components/bar-chart";
-import { Chart } from "@/components/chart";
 import DateRangeFillter from "@/components/data-range-fillter";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ckeckDate } from "@/helpers";
 import React from "react";
 
@@ -48,7 +46,9 @@ const FoilConsumption = async ({ searchParams }: PageProps) => {
   return (
     <div>
       <div className="">
-        <h2 className="text-3xl font-bold tracking-tight">Foil Consumption</h2>
+        <h2 className="text-3xl mb-2 font-bold tracking-tight">
+          Foil Consumption
+        </h2>
         <DateRangeFillter />
         <div className="mt-10">
           <p className="text-muted-foreground">

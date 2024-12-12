@@ -18,6 +18,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { Chart } from "./chart";
 
 type DataItem = Record<string, any>;
 
@@ -66,36 +67,12 @@ const BarChart = (props: Props) => {
         <Download size={20} className="text-muted-foreground" />
       </button>
       <CardContent className="pl-2">
-        <ResponsiveContainer ref={ref} width="100%" height={300}>
-          <ReBarChart data={data}>
-            <XAxis
-              dataKey={xKey}
-              stroke="#888888"
-              fontSize={12}
-              tickLine={false}
-              tickMargin={10}
-              tickFormatter={xFormatter}
-              axisLine={false}
-            />
-            <YAxis
-              stroke="#888888"
-              fontSize={12}
-              tickLine={false}
-              axisLine={false}
-              tickSize={0}
-              tickFormatter={yFormatter}
-            />
-            <Tooltip />
-            <Bar
-              dataKey={yKey}
-              fill="currentColor"
-              radius={[4, 4, 0, 0]}
-              className="fill-primary"
-            >
-              <LabelList dataKey={yKey} position="top" className="text-sm" />
-            </Bar>
-          </ReBarChart>
-        </ResponsiveContainer>
+        <Chart
+          ref={ref}
+          data={props.data}
+          xKey={props.xKey}
+          yKey={props.yKey}
+        />
       </CardContent>
     </Card>
   );

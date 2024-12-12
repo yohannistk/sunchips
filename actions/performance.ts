@@ -23,14 +23,16 @@ const getTotalOutputForCurrentMonth = (formattedData: Performance[]) => {
   const lastMonthTotalOutput = _.sumBy(lastMonthData, (row) =>
     parseInt(row["Actual Output"])
   );
-  const totalOutput = _.sumBy(currentMonthData, (row) =>
+  const thisMonthOutput = _.sumBy(currentMonthData, (row) =>
     parseInt(row["Actual Output"])
   );
   console.log(lastMonthTotalOutput);
-  console.log(totalOutput);
+  console.log(thisMonthOutput);
   const percentageChange =
-    ((totalOutput - lastMonthTotalOutput) / lastMonthTotalOutput) * 100;
-  return { totalOutput, percentageChange };
+    lastMonthTotalOutput !== 0
+      ? ((thisMonthOutput - lastMonthTotalOutput) / lastMonthTotalOutput) * 100
+      : 100;
+  return { thisMonthOutput, percentageChange };
 };
 
 const getTotalOutputBySku = (formattedData: Performance[]) => {

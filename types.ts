@@ -43,7 +43,7 @@ export type Downtime = {
 export interface DashboardOutputData {
   totalOutput: number;
   totalOutputForCurrentMonth: {
-    totalOutput: number;
+    thisMonthOutput: number;
     percentageChange: number;
   };
   totalOutputByFlavor: {

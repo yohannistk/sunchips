@@ -51,8 +51,8 @@ const Performance = async ({ searchParams }: PageProps) => {
   return (
     <div>
       <div className="">
-        <h2 className="text-3xl font-bold tracking-tight">Performance</h2>
-        <DateRangeFillter />
+        <h2 className="text-3xl mb-2 font-bold tracking-tight">Performance</h2>
+        <DateRangeFillter from={startDate} to={endDate} />
         <div className="mt-10">
           <p className="text-muted-foreground">
             {startDate == endDate

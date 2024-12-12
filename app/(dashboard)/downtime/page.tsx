@@ -49,7 +49,7 @@ const Downtime = async ({ searchParams }: PageProps) => {
   return (
     <div>
       <div className="">
-        <h2 className="text-3xl font-bold tracking-tight">Downtime</h2>
+        <h2 className="text-3xl mb-2 font-bold tracking-tight">Downtime</h2>
         <DateRangeFillter />
         <div className="mt-10">
           <p className="text-muted-foreground">
