@@ -96,3 +96,5 @@ export default async function DashboardPage() {
     </div>
   );
 }
+
+export const fetchCache = 'force-no-store';
