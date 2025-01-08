@@ -19,3 +19,5 @@ const Layout = (props: PropsWithChildren) => {
 };
 
 export default Layout;
+
+export const dynamic = 'force-dynamic'
