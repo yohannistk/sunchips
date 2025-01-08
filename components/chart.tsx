@@ -1,6 +1,6 @@
 "use client";
 
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, LabelList } from "recharts";
 import {
   ChartConfig,
   ChartContainer,
@@ -59,6 +59,7 @@ export const Chart = forwardRef(
           {/* <ChartLegend
             content={<ChartLegendContent className="text-muted-foreground" />}
           /> */}
+          
           <CartesianGrid vertical={false} />
           <ChartTooltip content={<ChartTooltipContent />} />
           <Bar dataKey={yKey} fill="var(--color-primary)" radius={4} />

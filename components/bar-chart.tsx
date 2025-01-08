@@ -72,6 +72,9 @@ const BarChart = (props: Props) => {
           data={props.data}
           xKey={props.xKey}
           yKey={props.yKey}
+          yFormatter={yFormatter}
+          xFormatter={xFormatter}
+          
         />
       </CardContent>
     </Card>

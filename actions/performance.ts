@@ -171,6 +171,7 @@ const getDailyOutput = (
 ) => {
   const allDates = generateDateRange(startDate, endDate);
   const filltered = fillterUsingDate(formattedData, startDate, endDate);
+  console.log("filltered", filltered);
   const groupedData = _.groupBy(filltered, "Date");
   const result = _.mapValues(allDates, (date) => {
     const dateGroup = groupedData[date];

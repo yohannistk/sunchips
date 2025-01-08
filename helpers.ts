@@ -75,5 +75,6 @@ export const fillterUsingDate = (
     const end = new Date(endDate);
     return itemDate >= start && itemDate <= end;
   });
+  console.log("filteredData", filteredData);
   return filteredData;
 };
