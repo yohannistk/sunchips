@@ -81,6 +81,7 @@ const Performance = async ({ searchParams }: PageProps) => {
                 data={dailyEfficiency}
                 xKey="machine"
                 yKey="totalEfficiency"
+                chartFormatter="PERCENT"
                 title={"Machine vs Efficiency"}
               />
             </div>

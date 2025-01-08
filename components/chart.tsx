@@ -17,6 +17,7 @@ interface Props {
   yKey: string;
   yFormatter?: (value: any) => string;
   xFormatter?: (value: any) => string;
+  chartFormatter? : "PERCENT" | "KG"
 }
 
 const chartConfig = {
@@ -28,7 +29,7 @@ const chartConfig = {
 
 export const Chart = forwardRef(
   (
-    { data, xKey, yKey, xFormatter, yFormatter }: Props,
+    { data, xKey, yKey, xFormatter, yFormatter , chartFormatter}: Props,
     ref: ForwardedRef<HTMLDivElement> | undefined
   ) => {
     return (
@@ -57,14 +58,23 @@ export const Chart = forwardRef(
             tickFormatter={yFormatter}
           />
           {/* <ChartLegend
-            content={<ChartLegendContent className="text-muted-foreground" />}
+            content={<ChartLegendContent style={{ fill: '#111' }}  />}
           /> */}
           
           <CartesianGrid vertical={false} />
           <ChartTooltip content={<ChartTooltipContent />} />
-          <Bar dataKey={yKey} fill="var(--color-primary)" radius={4} />
+          <Bar dataKey={yKey} fill="var(--color-primary)" radius={4} >
+          <LabelList
+                dataKey={yKey}
+                position="insideStart"
+                style={{ fill: '#ffffff' }} 
+                formatter={(value: number) =>  chartFormatter == "PERCENT" ? `${value}%` : `${value} Kg`}
+              />
+          </Bar>
         </BarChart>
       </ChartContainer>
     );
   }
 );
+
+

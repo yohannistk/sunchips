@@ -30,10 +30,11 @@ interface Props {
   description?: string;
   yFormatter?: (value: any) => string;
   xFormatter?: (value: any) => string;
+  chartFormatter? : "PERCENT" | "KG"
 }
 
 const BarChart = (props: Props) => {
-  const { data, xKey, yKey, xFormatter, yFormatter, description, title } =
+  const { chartFormatter = "KG", data, xKey, yKey, xFormatter, yFormatter, description, title } =
     props;
 
   const ref = useRef<HTMLDivElement | null>(null);
@@ -74,6 +75,7 @@ const BarChart = (props: Props) => {
           yKey={props.yKey}
           yFormatter={yFormatter}
           xFormatter={xFormatter}
+          chartFormatter={chartFormatter}
           
         />
       </CardContent>

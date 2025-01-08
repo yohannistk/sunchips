@@ -79,6 +79,7 @@ export default async function DashboardPage() {
           <BarChart
             data={machineEfficiency}
             xKey="machine"
+            chartFormatter="PERCENT"
             yKey="totalEfficiency"
             title={"Machine vs Efficiency"}
           />
