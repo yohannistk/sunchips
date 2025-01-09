@@ -48,6 +48,7 @@ const Performance = async ({ searchParams }: PageProps) => {
     dailyOutputByTeamleader,
     dailyEfficiency,
   } = await getPerformanceData(startDate, endDate);
+  console.log(dailyOutput);
   return (
     <div>
       <div className="">

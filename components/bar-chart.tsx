@@ -30,7 +30,7 @@ interface Props {
   description?: string;
   yFormatter?: (value: any) => string;
   xFormatter?: (value: any) => string;
-  chartFormatter? : "PERCENT" | "KG"
+  chartFormatter? : "PERCENT" | "KG" | "MINUTE"
 }
 
 const BarChart = (props: Props) => {

@@ -60,6 +60,7 @@ const Downtime = async ({ searchParams }: PageProps) => {
           <div className="grid mt-6 gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-7">
             <div className="col-span-4">
               <BarChart
+                chartFormatter="MINUTE"
                 data={dailyDowntime}
                 xKey="date"
                 yKey="totalDowntime"

@@ -60,6 +60,7 @@ const FoilConsumption = async ({ searchParams }: PageProps) => {
             <div className="col-span-4">
               <BarChart
                 data={foilConsumption}
+                chartFormatter="PERCENT"
                 xKey="date"
                 yKey="foilEfficiency"
                 title={"Daily foil efficiency"}

@@ -17,7 +17,7 @@ interface Props {
   yKey: string;
   yFormatter?: (value: any) => string;
   xFormatter?: (value: any) => string;
-  chartFormatter? : "PERCENT" | "KG"
+  chartFormatter? : "PERCENT" | "KG" | "MINUTE"
 }
 
 const chartConfig = {
@@ -68,7 +68,7 @@ export const Chart = forwardRef(
                 dataKey={yKey}
                 position="insideStart"
                 style={{ fill: '#ffffff' }} 
-                formatter={(value: number) =>  chartFormatter == "PERCENT" ? `${value}%` : `${value} Kg`}
+                formatter={(value: number) =>  chartFormatter == "PERCENT" ? `${value}%` : chartFormatter == "MINUTE" ? `${value} Min` : `${value} Kg`}
               />
           </Bar>
         </BarChart>

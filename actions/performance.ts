@@ -26,8 +26,7 @@ const getTotalOutputForCurrentMonth = (formattedData: Performance[]) => {
   const thisMonthOutput = _.sumBy(currentMonthData, (row) =>
     parseInt(row["Actual Output"])
   );
-  console.log(lastMonthTotalOutput);
-  console.log(thisMonthOutput);
+
   const percentageChange =
     lastMonthTotalOutput !== 0
       ? ((thisMonthOutput - lastMonthTotalOutput) / lastMonthTotalOutput) * 100
@@ -171,7 +170,6 @@ const getDailyOutput = (
 ) => {
   const allDates = generateDateRange(startDate, endDate);
   const filltered = fillterUsingDate(formattedData, startDate, endDate);
-  console.log("filltered", filltered);
   const groupedData = _.groupBy(filltered, "Date");
   const result = _.mapValues(allDates, (date) => {
     const dateGroup = groupedData[date];
