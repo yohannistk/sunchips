@@ -1,8 +1,20 @@
 import React, { PropsWithChildren } from "react";
 import { MainNav } from "@/components/main-nav";
 import { UserNav } from "@/components/user-nav";
+import { createClient } from "@/utils/supabase";
+import { redirect } from "next/navigation";
 
-const Layout = (props: PropsWithChildren) => {
+const Layout = async (props: PropsWithChildren) => {
+  const supabase = await createClient();
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
+
+  if (error || !user) {
+    redirect("/auth/sign-in");
+  }
+
   return (
     <div className="hidden flex-col md:flex">
       <div className="border-b">
@@ -20,4 +32,4 @@ const Layout = (props: PropsWithChildren) => {
 
 export default Layout;
 
-export const dynamic = 'force-dynamic'
+export const dynamic = "force-dynamic";

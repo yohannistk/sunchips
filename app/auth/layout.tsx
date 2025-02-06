@@ -1,9 +1,16 @@
+import { createClient } from "@/utils/supabase";
+import { redirect } from "next/navigation";
 import React, { PropsWithChildren } from "react";
 
-const AuthLayout = ({ children }: PropsWithChildren) => {
-  return (
-    <div className="h-screen flex items-center justify-center">{children}</div>
-  );
+const AuthLayout = async ({ children }: PropsWithChildren) => {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (user) {
+    redirect("/");
+  }
 };
 
 export default AuthLayout;

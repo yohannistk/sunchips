@@ -64,3 +64,20 @@ export interface DashboardOutputData {
     totalOutput: number;
   }[];
 }
+
+export type AuthActionReturnType =
+  | {
+      error: {
+        email?: string[];
+        password?: string[];
+      };
+      success?: never;
+    }
+  | {
+      error?: never;
+      success: string;
+    }
+  | {
+      error: string;
+      success?: never;
+    };
