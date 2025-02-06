@@ -11,6 +11,8 @@ const AuthLayout = async ({ children }: PropsWithChildren) => {
   if (user) {
     redirect("/");
   }
+
+  return <>{children}</>;
 };
 
 export default AuthLayout;
