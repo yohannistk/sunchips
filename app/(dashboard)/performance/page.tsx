@@ -3,6 +3,7 @@ import BarChart from "@/components/bar-chart";
 import DateRangeFillter from "@/components/data-range-fillter";
 import { ckeckDate } from "@/helpers";
 import React from "react";
+import { Card } from "@/components/ui/card"
 
 interface SearchParams {
   startDate: string;
@@ -48,7 +49,14 @@ const Performance = async ({ searchParams }: PageProps) => {
     dailyOutputByTeamleader,
     dailyEfficiency,
   } = await getPerformanceData(startDate, endDate);
-  console.log(dailyOutput);
+
+  const sumProperty = (array : any[], propertyName : string) => {
+    return array.reduce((sum, entry) => sum + (entry[propertyName] || 0), 0);
+  };
+
+  const totalOutputForSelectedInterval = sumProperty(dailyOutput, "totalActualOutput") | 0
+  const averageEfficiencyForSelectedInterval = sumProperty(dailyEfficiency, "totalEfficiency") / dailyEfficiency.length | 0
+ 
   return (
     <div>
       <div className="">
@@ -60,7 +68,20 @@ const Performance = async ({ searchParams }: PageProps) => {
               ? `Performance for day ${startDate}`
               : `Performance data between ${startDate} and ${endDate}`}
           </p>
+            {/* Metrics Section */}
+          <div className="flex items-center mt-4 gap-6">
+            <Card className="p-4 ">
+              <p className="text-sm text-muted-foreground">Total Output</p>
+              <p className="text-2xl font-bold">{totalOutputForSelectedInterval} Kg</p>
+            </Card>
+            <Card className="p-4 ">
+              <p className="text-sm text-muted-foreground">Efficiency</p>
+              <p className="text-2xl font-bold">{averageEfficiencyForSelectedInterval.toFixed(2)}%</p>
+            </Card>
+          </div>
+            
           <div className="grid gap-4 mt-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-7">
+            
             <div className="col-span-4">
               <BarChart
                 data={dailyOutput}

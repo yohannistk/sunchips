@@ -39,7 +39,7 @@ export default function SignInPage() {
   };
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-2">
+    <div className="min-h-screen">
       <div className="flex items-center justify-center p-8 lg:p-16">
         <div className="w-full max-w-md space-y-8">
           <div className="text-center">
@@ -101,20 +101,6 @@ export default function SignInPage() {
               )}
             </div>
           )}
-        </div>
-      </div>
-
-      <div className="hidden lg:block relative">
-        {/* <Image
-          src="/placeholder.svg?height=1080&width=1920"
-          alt="Banner"
-          layout="fill"
-          objectFit="cover"
-          className="absolute inset-0"
-        /> */}
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/50 to-primary/20 flex flex-col justify-center px-16 text-white">
-          <h1 className="text-4xl font-bold mb-4">Welcome Back</h1>
-          <p className="text-xl">Sign in to your account.</p>
         </div>
       </div>
     </div>
