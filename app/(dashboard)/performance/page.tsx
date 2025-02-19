@@ -67,7 +67,7 @@ const Performance = async ({ searchParams }: PageProps) => {
               : `Performance data between ${startDate} and ${endDate}`}
           </p>
           {/* Metrics Section */}
-          <div className="mt-4 w-96">
+          <div className="mt-4 w-1/2">
             <table className="w-full border-collapse">
               <thead>
                 <tr className="bg-muted">
