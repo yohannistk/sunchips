@@ -20,5 +20,6 @@ export async function readGoogleSheet(tabName: string) {
     spreadsheetId: process.env.GOOGLE_SHEET_ID,
     range: tabName,
   });
+  console.log("Hellow", res.data.values![res.data.values?.length!- 1])
   return res.data.values;
 }

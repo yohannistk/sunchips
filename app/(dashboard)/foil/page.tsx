@@ -1,9 +1,9 @@
-import { getDailyFoilConsumption } from "@/actions/foil";
+import { getFoilEfficiencyPerSku, getFoilEfficiencyPerSkuPerDay, getFoilFoilEfficiencyPerMachine } from "@/actions/foil";
 import BarChart from "@/components/bar-chart";
 import DateRangeFillter from "@/components/data-range-fillter";
 import { ckeckDate } from "@/helpers";
 import React from "react";
-
+import { sumProperty } from "@/helpers"
 interface SearchParams {
   startDate: string;
   endDate: string;
@@ -42,7 +42,9 @@ const FoilConsumption = async ({ searchParams }: PageProps) => {
       </div>
     );
   }
-  const foilConsumption = await getDailyFoilConsumption(startDate, endDate);
+  const foilEfficiencyPerSku = await getFoilEfficiencyPerSku(startDate, endDate);
+  const foilFoilEfficiencyPerMachine = await getFoilFoilEfficiencyPerMachine(startDate, endDate);
+  
   return (
     <div>
       <div className="">
@@ -50,20 +52,54 @@ const FoilConsumption = async ({ searchParams }: PageProps) => {
           Foil Consumption
         </h2>
         <DateRangeFillter />
+         {/* Metrics Section */}
+         <div className="mt-4 w-96">
+            <table className="w-full border-collapse">
+              <thead>
+                <tr className="bg-muted">
+                  <th className="p-3 text-left text-sm font-medium text-muted-foreground">
+                    Metric
+                  </th>
+                  <th className="p-3 text-left text-sm font-medium text-muted-foreground">
+                    Value
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b">
+                  <td className="p-3 text-sm text-muted-foreground">
+                     Average Foil Efficiency per SKU
+                  </td>
+                  <td className="p-3 text-2xl font-bold">
+                    {(sumProperty(foilFoilEfficiencyPerMachine, 'foilEfficiency') / foilFoilEfficiencyPerMachine.length).toFixed(2)}%
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         <div className="mt-10">
           <p className="text-muted-foreground">
             {startDate == endDate
               ? `Foil Consumption for day ${startDate}`
               : `Foil Consumption data between ${startDate} and ${endDate}`}
           </p>
-          <div className="grid gap-4 mt-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-7">
-            <div className="col-span-4">
+          <div className="grid gap-2 mt-4 grid-cols-1 md:grid-cols-2">
+            <div className="">
               <BarChart
-                data={foilConsumption}
+                data={foilEfficiencyPerSku}
+                chartFormatter="PERCENT"
+                xKey="sku"
+                yKey="average"
+                title={"Foil efficiency per sku"}
+              />
+            </div>
+            <div className="">
+              <BarChart
+                data={foilFoilEfficiencyPerMachine}
                 chartFormatter="PERCENT"
                 xKey="date"
                 yKey="foilEfficiency"
-                title={"Daily foil efficiency"}
+                title={"Foil efficiency per Machine"}
               />
             </div>
           </div>

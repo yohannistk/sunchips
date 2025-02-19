@@ -9,17 +9,7 @@ import {
   CardTitle,
 } from "./ui/card";
 import { Download } from "lucide-react";
-import {
-  Bar,
-  BarChart as ReBarChart,
-  LabelList,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
 import { Chart } from "./chart";
-
 type DataItem = Record<string, any>;
 
 interface Props {
@@ -42,8 +32,8 @@ const BarChart = (props: Props) => {
   const handleDownload = () => {
     const chartElement = ref.current;
     const svgElement = chartElement!.querySelector("svg");
+    if (!svgElement) return;
     const svgString = new XMLSerializer().serializeToString(svgElement!);
-
     const dataUri = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
       svgString
     )}`;

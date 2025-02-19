@@ -1,6 +1,13 @@
 "use client";
 
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis, LabelList } from "recharts";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  XAxis,
+  YAxis,
+  LabelList,
+} from "recharts";
 import {
   ChartConfig,
   ChartContainer,
@@ -17,7 +24,7 @@ interface Props {
   yKey: string;
   yFormatter?: (value: any) => string;
   xFormatter?: (value: any) => string;
-  chartFormatter? : "PERCENT" | "KG" | "MINUTE"
+  chartFormatter?: "PERCENT" | "KG" | "MINUTE";
 }
 
 const chartConfig = {
@@ -29,7 +36,7 @@ const chartConfig = {
 
 export const Chart = forwardRef(
   (
-    { data, xKey, yKey, xFormatter, yFormatter , chartFormatter}: Props,
+    { data, xKey, yKey, xFormatter, yFormatter, chartFormatter }: Props,
     ref: ForwardedRef<HTMLDivElement> | undefined
   ) => {
     return (
@@ -57,24 +64,24 @@ export const Chart = forwardRef(
             dataKey={yKey}
             tickFormatter={yFormatter}
           />
-          {/* <ChartLegend
-            content={<ChartLegendContent style={{ fill: '#111' }}  />}
-          /> */}
-          
           <CartesianGrid vertical={false} />
           <ChartTooltip content={<ChartTooltipContent />} />
-          <Bar dataKey={yKey} fill="var(--color-primary)" radius={4} >
-          <LabelList
-                dataKey={yKey}
-                position="insideStart"
-                style={{ fill: '#ffffff' }} 
-                formatter={(value: number) =>  chartFormatter == "PERCENT" ? `${value}%` : chartFormatter == "MINUTE" ? `${value} Min` : `${value} Kg`}
-              />
+          <Bar dataKey={yKey} fill="var(--color-primary)" radius={10}>
+            <LabelList
+              dataKey={yKey}
+              position="insideStart"
+              style={{ fill: "#ffffff" }}
+              formatter={(value: number) =>
+                chartFormatter == "PERCENT"
+                  ? `${value}%`
+                  : chartFormatter == "MINUTE"
+                  ? `${value} Min`
+                  : `${value} Kg`
+              }
+            />
           </Bar>
         </BarChart>
       </ChartContainer>
     );
   }
 );
-
-

@@ -51,7 +51,7 @@ export const formatData = (data: string[][]) => {
   const formattedData = data.slice(1).map((row) => {
     let obj: any = {};
     headers.forEach((header, index) => {
-      obj[header] = row[index];
+      obj[header] = row[index]
     });
     return obj;
   });
@@ -75,6 +75,10 @@ export const fillterUsingDate = (
     const end = new Date(endDate);
     return itemDate >= start && itemDate <= end;
   });
-  console.log("filteredData", filteredData);
   return filteredData;
+};
+
+
+export const sumProperty = (array: any[], propertyName: string) => {
+  return array.reduce((sum, entry) => sum + (entry[propertyName] || 0), 0);
 };
