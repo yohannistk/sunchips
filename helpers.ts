@@ -82,3 +82,15 @@ export const fillterUsingDate = (
 export const sumProperty = (array: any[], propertyName: string) => {
   return array.reduce((sum, entry) => sum + (entry[propertyName] || 0), 0);
 };
+
+export const formatNumber = (num: number, decimals: number = 2): number => {
+  // Check if the input is a valid number
+  if (typeof num !== "number" || isNaN(num)) {
+    return NaN;
+  }
+  // Use toFixed to round the number and convert it to a string
+  const formattedString = num.toFixed(decimals);
+
+  // Convert the string back to a number
+  return parseFloat(formattedString);
+};

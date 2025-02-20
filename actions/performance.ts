@@ -7,6 +7,7 @@ import {
   fillterThisMonthData,
   fillterUsingDate,
   formatData,
+  formatNumber,
   generateDateRange,
 } from "@/helpers";
 import _ from "lodash";
@@ -14,8 +15,8 @@ import _ from "lodash";
 const getTotalOutput = (formattedData: Performance[]) => {
   const totalOutput = _.sumBy(formattedData, (row) =>
     parseFloat(row["Actual Output"])
-  ).toFixed(2);
-  return totalOutput;
+  );
+  return formatNumber(totalOutput);
 };
 const getTotalOutputForCurrentMonth = (formattedData: Performance[]) => {
   const currentMonthData = fillterThisMonthData(formattedData);
@@ -117,10 +118,10 @@ const getMachineEfficiencyForCurrentMonth = (formattedData: Performance[]) => {
 
   const machineEfficiencies = _.mapValues(groupedByMachine, (machineData) => ({
     machine: machineData[0]["Packaging Machine"],
-    totalEfficiency: Number(
+    totalEfficiency: formatNumber(
       _.meanBy(machineData, (row) =>
         parseFloat(row["Machine Efficiency"])
-      ).toFixed(1)
+      )
     ),
   }));
 
@@ -229,10 +230,10 @@ const getDailyEfficiency = (
 
   const machineEfficiencies = _.mapValues(groupedByMachine, (machineData) => ({
     machine: machineData[0]["Packaging Machine"],
-    totalEfficiency: Number(
+    totalEfficiency: formatNumber(
       _.meanBy(machineData, (row) =>
         parseFloat(row["Machine Efficiency"])
-      ).toFixed(1)
+      )
     ),
   }));
 
@@ -253,7 +254,7 @@ const getOutputPerSku = (
     output: Number(
       _.sumBy(machineData, (row) =>
         parseFloat(row["Actual Output"])
-      ).toFixed(2)
+      )
     ),
   }));
 

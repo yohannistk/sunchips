@@ -1,9 +1,7 @@
 import { getDashBoardData } from "@/actions/performance";
 import BarChart from "@/components/bar-chart";
 import DashboardCard from "@/components/dashboard-card";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DashboardOutputData } from "@/types";
-import { SigmaIcon } from "lucide-react";
 
 export default async function DashboardPage() {
   const {
