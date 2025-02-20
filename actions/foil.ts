@@ -1,14 +1,13 @@
 import { readGoogleSheet } from "@/config/google";
-import { formatData, generateDateRange } from "@/helpers";
+import { fillterUsingDate, formatData, generateDateRange } from "@/helpers";
 import { FoilConsumption } from "@/types";
 import _ from "lodash";
 
-export const getFoilFoilEfficiencyPerMachine = async (
+export const getFoilEfficiencyPerDay = async (
+  formattedData : any,
   startDate: string,
   endDate: string
 ) => {
-  const foilConsumption = await readGoogleSheet("Machine Performance");
-  const formattedData: FoilConsumption[] = formatData(foilConsumption!);
   const allDates = generateDateRange(startDate, endDate);
   const filteredUsingDate = _.filter(formattedData, (item) => {
     const itemDate = new Date(item.Date);
@@ -22,7 +21,7 @@ export const getFoilFoilEfficiencyPerMachine = async (
     return {
       date: date,
       foilEfficiency: dateGroup
-        ? Math.round(_.meanBy(dateGroup, (row) =>parseFloat(row["Percentage Of Foil Efficiency"]))): 0,
+        ? Number(_.meanBy(dateGroup, (row) => parseFloat(row["Percentage Of Foil Efficiency"]))).toFixed(2): 0,
     };
   });
   const listOfObjects = _.values(result);
@@ -32,12 +31,10 @@ export const getFoilFoilEfficiencyPerMachine = async (
 
 
 export const getFoilEfficiencyPerSkuPerDay = async (
+  formattedData : any,
   startDate: string,
   endDate: string
 ) => {
-  const foilConsumption = await readGoogleSheet("Machine Performance");
-  const formattedData: FoilConsumption[] = formatData(foilConsumption!);
-
   const filteredUsingDate = _.filter(formattedData, (item) => {
     const itemDate = new Date(item.Date);
     const start = new Date(startDate);
@@ -65,8 +62,8 @@ export const getFoilEfficiencyPerSkuPerDay = async (
 };
 
 
-export const getFoilEfficiencyPerSku = async (startDate: string, endDate: string) => {
-  const foilEfficiencyPerSkuPerDay = await getFoilEfficiencyPerSkuPerDay(startDate, endDate);
+export const getFoilEfficiencyPerSku = async (data : any, startDate: string, endDate: string) => {
+  const foilEfficiencyPerSkuPerDay = await getFoilEfficiencyPerSkuPerDay(data!, startDate, endDate);
   const listOfObjects = _.values(foilEfficiencyPerSkuPerDay);
   const skuEfficiencies : {[key: string]: number[]} = {};
   listOfObjects.forEach((dateData) => {
@@ -87,5 +84,37 @@ export const getFoilEfficiencyPerSku = async (startDate: string, endDate: string
     return [];
   }
 
-  return Object.entries(skuAverages).map(([sku, average]) => ({ sku, average : Math.round(average) }));
+  return Object.entries(skuAverages).map(([sku, average]) => ({ sku, average : average.toFixed(2) }));
 }
+
+
+export const getFoilData = async (startDate: string, endDate: string) => {
+  const data = await readGoogleSheet("Machine Performance");
+  const formattedData = formatData(data!);
+
+  const foilEfficiencyPerSku = await getFoilEfficiencyPerSku(formattedData!, startDate, endDate);
+  const foilEfficiencyPerDay = await getFoilEfficiencyPerDay(formattedData!, startDate, endDate);
+  const efficiencyPerMachine = await getEfficiencyPerMachine(formattedData!, startDate, endDate);
+  return {foilEfficiencyPerSku, foilEfficiencyPerDay, efficiencyPerMachine}
+}
+
+const getEfficiencyPerMachine = async (
+  formattedData : any,
+  startDate: string,
+  endDate: string
+) => {
+  const filltered = fillterUsingDate(formattedData, startDate, endDate);
+
+  const groupedByMachine = _.groupBy(filltered, "Packaging Machine");
+
+  const machineEfficiencies = _.mapValues(groupedByMachine, (machineData) => ({
+    machine: machineData[0]["Packaging Machine"],
+    averageEfficiency: Number(
+      _.meanBy(machineData, (row) =>
+        parseFloat(row["Percentage Of Foil Efficiency"])
+      ).toFixed(2)
+    ),
+  }));
+
+  return _.values(machineEfficiencies);
+};

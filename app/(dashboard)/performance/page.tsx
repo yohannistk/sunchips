@@ -1,4 +1,5 @@
 import { getPerformanceData } from "@/actions/performance";
+import EfficiencyCalculator from "@/components/EfficiencyCalculator";
 import BarChart from "@/components/bar-chart";
 import DateRangeFillter from "@/components/data-range-fillter";
 import { ckeckDate, sumProperty } from "@/helpers";
@@ -47,6 +48,7 @@ const Performance = async ({ searchParams }: PageProps) => {
     dailyOutput,
     dailyOutputByTeamleader,
     dailyEfficiency,
+    outPutPerSku
   } = await getPerformanceData(startDate, endDate);
 
   const totalOutputForSelectedInterval =
@@ -66,40 +68,39 @@ const Performance = async ({ searchParams }: PageProps) => {
               ? `Performance for day ${startDate}`
               : `Performance data between ${startDate} and ${endDate}`}
           </p>
-          {/* Metrics Section */}
           <div className="mt-4 w-1/2">
-            <table className="w-full border-collapse">
-              <thead>
-                <tr className="bg-muted">
-                  <th className="p-3 text-left text-sm font-medium text-muted-foreground">
-                    Metric
-                  </th>
-                  <th className="p-3 text-left text-sm font-medium text-muted-foreground">
-                    Value
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr className="border-b">
-                  <td className="p-3 text-sm text-muted-foreground">
-                    Total Output
-                  </td>
-                  <td className="p-3 text-2xl font-bold">
-                    {totalOutputForSelectedInterval} Kg
-                  </td>
-                </tr>
-                <tr className="border-b">
-                  <td className="p-3 text-sm text-muted-foreground">
-                    Average Machine Efficiency
-                  </td>
-                  <td className="p-3 text-2xl font-bold">
-                    {averageEfficiencyForSelectedInterval.toFixed(2)}%
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+              <table className="w-full border-collapse">
+                <thead>
+                  <tr className="bg-muted">
+                    <th className="p-3 text-left text-sm font-medium text-muted-foreground">
+                      Metric
+                    </th>
+                    <th className="p-3 text-left text-sm font-medium text-muted-foreground">
+                      Value
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b">
+                    <td className="p-3 text-sm text-muted-foreground">
+                      Total Output
+                    </td>
+                    <td className="p-3 text-2xl font-bold">
+                      {totalOutputForSelectedInterval} Kg
+                    </td>
+                  </tr>
+                  <tr className="border-b">
+                    <td className="p-3 text-sm text-muted-foreground">
+                      Average Machine Efficiency
+                    </td>
+                    <td className="p-3 text-2xl font-bold">
+                      {averageEfficiencyForSelectedInterval.toFixed(2)}%
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
           </div>
-
+          <EfficiencyCalculator actualValues={outPutPerSku}/>
           <div className="grid gap-4 mt-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-7">
             <div className="col-span-4">
               <BarChart
@@ -132,6 +133,14 @@ const Performance = async ({ searchParams }: PageProps) => {
                 xKey="machine"
                 yKey="totalOutput"
                 title={"Machine vs Output"}
+              />
+            </div>
+            <div className="col-span-4">
+              <BarChart
+                data={outPutPerSku}
+                xKey="sku"
+                yKey="output"
+                title={"Output per sku"}
               />
             </div>
           </div>

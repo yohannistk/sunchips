@@ -66,7 +66,7 @@ export const Chart = forwardRef(
           />
           <CartesianGrid vertical={false} />
           <ChartTooltip content={<ChartTooltipContent />} />
-          <Bar dataKey={yKey} fill="var(--color-primary)" radius={10}>
+          <Bar dataKey={yKey} fill="var(--color-primary)" radius={5}>
             <LabelList
               dataKey={yKey}
               position="insideStart"

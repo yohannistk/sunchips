@@ -1,12 +1,10 @@
 import { readGoogleSheet } from "@/config/google";
-import { formatData, generateDateRange } from "@/helpers";
+import { fillterUsingDate, formatData, generateDateRange } from "@/helpers";
 import { Downtime } from "@/types";
 import _ from "lodash";
 
-export const getDailyDowntime = async (startDate: string, endDate: string) => {
-  const downtime = await readGoogleSheet("Downtime");
-  const formattedData: Downtime[] = formatData(downtime!);
 
+export const getDailyDowntime = (formattedData : Downtime[],startDate: string, endDate: string) => {
   const allDates = generateDateRange(startDate, endDate);
   const filteredUsingDate = _.filter(formattedData, (item) => {
     const itemDate = new Date(item.Date);
@@ -27,3 +25,32 @@ export const getDailyDowntime = async (startDate: string, endDate: string) => {
   const listOfObjects = _.values(result);
   return listOfObjects;
 };
+
+
+
+
+const getDowntimePerMachine = (
+  formattedData : any,
+  startDate: string,
+  endDate: string
+) => {
+  const filltered = fillterUsingDate(formattedData, startDate, endDate);
+
+  const groupedByMachine = _.groupBy(filltered, "Packaging Machine");
+  const downtimeOutput = _.mapValues(groupedByMachine, (downtimeData : Downtime[]) => ({
+    machine: downtimeData[0]["Packaging Machine"],
+    downtime: _.sumBy(downtimeData, (row) => parseFloat(row["Duration"])),
+  }));
+ 
+
+  return _.values(downtimeOutput);
+};
+
+export const getDowntimeData = async (startDate: string, endDate: string) => {
+  const downtime = await readGoogleSheet("Downtime");
+  const formattedData: Downtime[] = formatData(downtime!);
+  const dailyDowntime = getDailyDowntime(formattedData, startDate, endDate)
+  const downtimePerMachine : any = getDowntimePerMachine(formattedData, startDate, endDate)
+  return { dailyDowntime , downtimePerMachine}
+}
+

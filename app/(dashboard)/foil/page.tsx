@@ -1,4 +1,4 @@
-import { getFoilEfficiencyPerSku, getFoilEfficiencyPerSkuPerDay, getFoilFoilEfficiencyPerMachine } from "@/actions/foil";
+import { getFoilData } from "@/actions/foil";
 import BarChart from "@/components/bar-chart";
 import DateRangeFillter from "@/components/data-range-fillter";
 import { ckeckDate } from "@/helpers";
@@ -42,8 +42,7 @@ const FoilConsumption = async ({ searchParams }: PageProps) => {
       </div>
     );
   }
-  const foilEfficiencyPerSku = await getFoilEfficiencyPerSku(startDate, endDate);
-  const foilFoilEfficiencyPerMachine = await getFoilFoilEfficiencyPerMachine(startDate, endDate);
+  const {foilEfficiencyPerSku, foilEfficiencyPerDay, efficiencyPerMachine} = await getFoilData(startDate, endDate);
   
   return (
     <div>
@@ -53,7 +52,7 @@ const FoilConsumption = async ({ searchParams }: PageProps) => {
         </h2>
         <DateRangeFillter />
          {/* Metrics Section */}
-         <div className="mt-4 w-96">
+         <div className="mt-4 w-1/2">
             <table className="w-full border-collapse">
               <thead>
                 <tr className="bg-muted">
@@ -68,10 +67,10 @@ const FoilConsumption = async ({ searchParams }: PageProps) => {
               <tbody>
                 <tr className="border-b">
                   <td className="p-3 text-sm text-muted-foreground">
-                     Average Foil Efficiency per SKU
+                     Average Foil Efficiency per machine
                   </td>
                   <td className="p-3 text-2xl font-bold">
-                    {(sumProperty(foilFoilEfficiencyPerMachine, 'foilEfficiency') / foilFoilEfficiencyPerMachine.length).toFixed(2)}%
+                    {(sumProperty(efficiencyPerMachine, 'averageEfficiency') / efficiencyPerMachine.length).toFixed(2)}%
                   </td>
                 </tr>
               </tbody>
@@ -95,10 +94,19 @@ const FoilConsumption = async ({ searchParams }: PageProps) => {
             </div>
             <div className="">
               <BarChart
-                data={foilFoilEfficiencyPerMachine}
+                data={foilEfficiencyPerDay}
                 chartFormatter="PERCENT"
                 xKey="date"
                 yKey="foilEfficiency"
+                title={"Foil efficiency per day"}
+              />
+            </div>
+            <div className="">
+              <BarChart
+                data={efficiencyPerMachine}
+                chartFormatter="PERCENT"
+                xKey="machine"
+                yKey="averageEfficiency"
                 title={"Foil efficiency per Machine"}
               />
             </div>

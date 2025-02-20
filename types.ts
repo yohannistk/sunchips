@@ -8,6 +8,9 @@ export type Performance = {
   "Actual Output": string;
   "Machine Capacity": string;
   "Machine Efficiency": string;
+  "Theoretical Foil Usage": string;
+  "Actual Foil Usage": string;
+  "Percentage Of Foil Efficiency": string;
 };
 
 export type FoilConsumption = {
@@ -32,12 +35,12 @@ export type Downtime = {
   Flavor: string;
   Sku: string;
   Shift: "Morning" | "Night" | "Late";
-  PackagingMachine: string;
+  "Packaging Machine": string;
   From: string;
   To: string;
   Duration: string;
-  DowntimeType: "Scheduled" | "UnScheduled";
-  DowntimeReason?: string | undefined;
+  "Downtime Type": "Scheduled" | "UnScheduled";
+  "Downtime Reason"?: string | undefined;
 };
 
 export interface DashboardOutputData {
