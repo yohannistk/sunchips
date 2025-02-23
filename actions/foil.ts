@@ -1,6 +1,6 @@
 import { readGoogleSheet } from "@/config/google";
 import { fillterUsingDate, formatData, generateDateRange } from "@/helpers";
-import { FoilConsumption } from "@/types";
+import { Performance } from "@/types";
 import _ from "lodash";
 
 export const getFoilEfficiencyPerDay = async (
@@ -88,6 +88,65 @@ export const getFoilEfficiencyPerSku = async (data : any, startDate: string, end
 }
 
 
+
+export const getParetoChartDataForFoilEfficiency = async (
+  formattedData: Performance[],
+  startDate: string,
+  endDate: string
+) => {
+  const filteredUsingDate = _.filter(formattedData, (item) => {
+    const itemDate = new Date(item.Date);
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+    return itemDate >= start && itemDate <= end;
+  });
+
+  const groupedData = _.groupBy(filteredUsingDate, "Date");
+
+  const summarizedData = _.mapValues(groupedData, (items : Performance[]) => {
+    return {
+      Date: items[0].Date, // Assuming all items in the group have the same date
+      StartupLoss: _.sumBy(items, (item) => parseFloat(item["Startup Loss"]) || 0),
+      FoilChangeLoss: _.sumBy(items, (item) => parseFloat(item["Foil Change Loss "]) || 0),
+      OperationalLoss: _.sumBy(items, (item) => parseFloat(item["Operational Loss"]) || 0),
+      MachineDefectLoss: _.sumBy(items, (item) => parseFloat(item["Machine Defect Loss"]) || 0),
+      ProductInSeal: _.sumBy(items, (item) => parseFloat(item["Product In Seal"]) || 0),
+    };
+  });
+
+  const summarizedArray = _.values(summarizedData);
+
+
+  const totalLosses = {
+    StartupLoss: _.sumBy(summarizedArray, "StartupLoss"),
+    FoilChangeLoss: _.sumBy(summarizedArray, "FoilChangeLoss"),
+    OperationalLoss: _.sumBy(summarizedArray, "OperationalLoss"),
+    MachineDefectLoss: _.sumBy(summarizedArray, "MachineDefectLoss"),
+    ProductInSeal: _.sumBy(summarizedArray, "ProductInSeal"),
+  };
+
+  const lossesArray = _.map(totalLosses, (value, key) => ({
+    category: key,
+    value: value,
+  }));
+
+  const sortedLosses = _.orderBy(lossesArray, "value", "desc");
+
+  let cumulativeTotal = 0;
+  const paretoData = _.map(sortedLosses, (loss) => {
+    cumulativeTotal += loss.value;
+    return {
+      ...loss,
+      cumulativePercentage: (cumulativeTotal / _.sumBy(sortedLosses, "value")) * 100,
+    };
+  });
+
+
+
+  return paretoData;
+};
+
+
 export const getFoilData = async (startDate: string, endDate: string) => {
   const data = await readGoogleSheet("Machine Performance");
   const formattedData = formatData(data!);
@@ -95,7 +154,8 @@ export const getFoilData = async (startDate: string, endDate: string) => {
   const foilEfficiencyPerSku = await getFoilEfficiencyPerSku(formattedData!, startDate, endDate);
   const foilEfficiencyPerDay = await getFoilEfficiencyPerDay(formattedData!, startDate, endDate);
   const efficiencyPerMachine = await getEfficiencyPerMachine(formattedData!, startDate, endDate);
-  return {foilEfficiencyPerSku, foilEfficiencyPerDay, efficiencyPerMachine}
+  const paretoChartDataForFoilEfficiency = await getParetoChartDataForFoilEfficiency(formattedData!, startDate, endDate);
+  return {foilEfficiencyPerSku, foilEfficiencyPerDay, efficiencyPerMachine, paretoChartDataForFoilEfficiency}
 }
 
 const getEfficiencyPerMachine = async (

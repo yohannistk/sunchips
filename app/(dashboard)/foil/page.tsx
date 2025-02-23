@@ -4,6 +4,7 @@ import DateRangeFillter from "@/components/data-range-fillter";
 import { ckeckDate } from "@/helpers";
 import React from "react";
 import { sumProperty } from "@/helpers"
+import ParetoChart from "@/components/pareto-chart";
 interface SearchParams {
   startDate: string;
   endDate: string;
@@ -42,8 +43,8 @@ const FoilConsumption = async ({ searchParams }: PageProps) => {
       </div>
     );
   }
-  const {foilEfficiencyPerSku, foilEfficiencyPerDay, efficiencyPerMachine} = await getFoilData(startDate, endDate);
-  
+  const {foilEfficiencyPerSku, foilEfficiencyPerDay, efficiencyPerMachine, paretoChartDataForFoilEfficiency} = await getFoilData(startDate, endDate);
+  console.log("paretoChartDataForFoilEfficiency", paretoChartDataForFoilEfficiency)
   return (
     <div>
       <div className="">
@@ -108,6 +109,14 @@ const FoilConsumption = async ({ searchParams }: PageProps) => {
                 xKey="machine"
                 yKey="averageEfficiency"
                 title={"Foil efficiency per Machine"}
+              />
+            </div>
+            <div className="">
+              <ParetoChart
+                title="Pareto Chart for Foil Efficiency Losses"
+                barDatakey="value"
+                lineDataKey="cumulativePercentage"
+                paretoData={paretoChartDataForFoilEfficiency}
               />
             </div>
           </div>

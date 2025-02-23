@@ -11,23 +11,14 @@ export type Performance = {
   "Theoretical Foil Usage": string;
   "Actual Foil Usage": string;
   "Percentage Of Foil Efficiency": string;
+  "Startup Loss": string;
+  "Foil Change Loss ": string;
+  "Operational Loss": string;
+  "Machine Defect Loss": string;
+  "Product In Seal": string;
 };
 
-export type FoilConsumption = {
-  Date: string;
-  "Team Leader": string;
-  Flavor: string;
-  Shift: "Late" | "Morning" | "Late";
-  "Actual Output": string;
-  "Foil At Beginning Of Shift": string;
-  Issued: string;
-  "Intial Balance": string;
-  Rejected: string;
-  "End Balance Theoretical": string;
-  "Actual Foil Consumption": string;
-  "Percentage Of Rejection": string;
-  "Percentage Of Foil Efficiency": string;
-};
+
 
 export type Downtime = {
   Date: string;
