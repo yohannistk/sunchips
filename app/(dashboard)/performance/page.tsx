@@ -1,5 +1,5 @@
 import { getPerformanceData } from "@/actions/performance";
-import EfficiencyCalculator from "@/components/EfficiencyCalculator";
+import ScheduleAttainment from "@/components/schedule-attainment";
 import BarChart from "@/components/bar-chart";
 import DateRangeFillter from "@/components/data-range-fillter";
 import { ckeckDate, sumProperty } from "@/helpers";
@@ -100,7 +100,7 @@ const Performance = async ({ searchParams }: PageProps) => {
                 </tbody>
               </table>
           </div>
-          <EfficiencyCalculator actualValues={outPutPerSku}/>
+          <ScheduleAttainment actualValues={outPutPerSku}/>
           <div className="grid gap-4 mt-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-7">
             <div className="col-span-4">
               <BarChart
