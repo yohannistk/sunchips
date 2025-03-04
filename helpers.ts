@@ -1,6 +1,22 @@
 import _ from "lodash";
 import { Downtime, Performance } from "./types";
 import { isValid, parse } from "date-fns";
+import {AMOUNT_OF_BAG_PER_BAILER_FOR_12, AMOUNT_OF_BAG_PER_BAILER_FOR_24, AMOUNT_OF_BAG_PER_BAILER_FOR_76} from "@/constants"
+
+export const calculateBailerNeededPerSku = (sku : "76" | "24" | "12") => {
+   if (sku === "76") {
+     return (76 * AMOUNT_OF_BAG_PER_BAILER_FOR_76) / 1000
+   }
+   else if (sku === "24") {
+     return (24 * AMOUNT_OF_BAG_PER_BAILER_FOR_24) / 1000
+   }
+   else {
+     return (12 * AMOUNT_OF_BAG_PER_BAILER_FOR_12) / 1000
+   }
+
+}
+
+
 
 export const fillterLastMonthData = (formattedData: Performance[]) => {
   const currentDate = new Date();

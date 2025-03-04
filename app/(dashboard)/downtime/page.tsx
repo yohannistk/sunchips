@@ -45,9 +45,8 @@ const Downtime = async ({ searchParams }: PageProps) => {
     );
   }
 
-  const { dailyDowntime , downtimePerMachine} = await getDowntimeData(startDate, endDate);
-  console.log("downtimePerMachine", downtimePerMachine)
-  console.log("dailyDowntime", dailyDowntime)
+  const { dailyDowntime , downtimePerMachine, downtimeByType} = await getDowntimeData(startDate, endDate);
+  
   return (
     <div>
       <div className="">
@@ -74,6 +73,19 @@ const Downtime = async ({ searchParams }: PageProps) => {
                     {(sumProperty(dailyDowntime, 'totalDowntime'))} Minutes
                   </td>
                 </tr>
+                {downtimeByType.map((downtime) => {
+                  return (
+                    <tr className="border-b" key={downtime.type}>
+                    <td className="p-3 text-sm text-muted-foreground">
+                      {downtime.type}
+                    </td>
+                    <td className="p-3 text-2xl font-bold">
+                      {downtime.totalDowntime} Minutes
+                    </td>
+                  </tr>
+                  )
+                })}
+                
               </tbody>
             </table>
           </div>

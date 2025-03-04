@@ -4,6 +4,7 @@ import BarChart from "@/components/bar-chart";
 import DateRangeFillter from "@/components/data-range-fillter";
 import { ckeckDate, sumProperty } from "@/helpers";
 import React from "react";
+import BailerEfficiency from "@/components/bailer-efficiency";
 
 interface SearchParams {
   startDate: string;
@@ -101,6 +102,7 @@ const Performance = async ({ searchParams }: PageProps) => {
               </table>
           </div>
           <ScheduleAttainment actualValues={outPutPerSku}/>
+          <BailerEfficiency actualValues={outPutPerSku}/>
           <div className="grid gap-4 mt-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-7">
             <div className="col-span-4">
               <BarChart

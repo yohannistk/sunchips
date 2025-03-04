@@ -4,6 +4,32 @@ import { Downtime } from "@/types";
 import _ from "lodash";
 
 
+export const getTotalDowntimeByDowntimeType = (formattedData : Downtime[],startDate: string, endDate: string) => {
+  const filteredUsingDate = _.filter(formattedData, (item) => {
+    const itemDate = new Date(item.Date);
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+    return itemDate >= start && itemDate <= end;
+  });
+  const groupedData = _.groupBy(filteredUsingDate, "Downtime Type");
+  const result = [
+    {
+      type: "Scheduled",
+      totalDowntime: _.sumBy(groupedData["Scheduled"] || [], (row) =>
+        parseFloat(row["Duration"])
+      ),
+    },
+    {
+      type: "UnScheduled",
+      totalDowntime: _.sumBy(groupedData["UnScheduled"] || [], (row) =>
+        parseFloat(row["Duration"])
+      ),
+    },
+  ];
+
+  return result;
+};
+
 export const getDailyDowntime = (formattedData : Downtime[],startDate: string, endDate: string) => {
   const allDates = generateDateRange(startDate, endDate);
   const filteredUsingDate = _.filter(formattedData, (item) => {
@@ -25,6 +51,8 @@ export const getDailyDowntime = (formattedData : Downtime[],startDate: string, e
   const listOfObjects = _.values(result);
   return listOfObjects;
 };
+
+
 
 
 
@@ -51,6 +79,7 @@ export const getDowntimeData = async (startDate: string, endDate: string) => {
   const formattedData: Downtime[] = formatData(downtime!);
   const dailyDowntime = getDailyDowntime(formattedData, startDate, endDate)
   const downtimePerMachine : any = getDowntimePerMachine(formattedData, startDate, endDate)
-  return { dailyDowntime , downtimePerMachine}
+  const downtimeByType = getTotalDowntimeByDowntimeType(formattedData, startDate, endDate)
+  return { dailyDowntime , downtimePerMachine, downtimeByType}
 }
 

@@ -1,0 +1,6 @@
+
+
+
+export const AMOUNT_OF_BAG_PER_BAILER_FOR_76 = 36
+export const AMOUNT_OF_BAG_PER_BAILER_FOR_24 = 48
+export const AMOUNT_OF_BAG_PER_BAILER_FOR_12 = 126

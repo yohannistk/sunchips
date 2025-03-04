@@ -250,7 +250,7 @@ const getOutputPerSku = (
   const groupedByMachine = _.groupBy(filltered, "Sku");
 
   const skuOutputs = _.mapValues(groupedByMachine, (machineData) => ({
-    sku: machineData[0]["Sku"],
+    sku: machineData[0]["Sku"] as "76" | "24" | "12" ,
     output: Number(
       _.sumBy(machineData, (row) =>
         parseFloat(row["Actual Output"])

@@ -37,7 +37,7 @@ const ScheduleAttainment: React.FC<Props> = ({ actualValues }) => {
   }, 0);
 
   return (
-    <div className="py-6 max-w-4xl">
+    <div className="py-6">
       <h1 className="text-2xl font-bold mb-6">Schedule Attainment</h1>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Input Section */}
@@ -70,7 +70,8 @@ const ScheduleAttainment: React.FC<Props> = ({ actualValues }) => {
             {actualValues.map((item) => (
               <div key={item.sku} className="mb-4">
                 <p className="font-medium">Sku {item.sku}</p>
-                <p>
+                <p 
+                >
                 Accuracy:{" "}
                   {calculateAccuracy(
                     item.output,
