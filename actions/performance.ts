@@ -262,6 +262,25 @@ const getOutputPerSku = (
 };
 
 
+const getAverageGramgiveaway = (
+  formattedData: any[],
+  startDate: string,
+  endDate: string
+) => {
+  const filltered = fillterUsingDate(formattedData, startDate, endDate);
+
+  
+  const totalGramGiveaway = filltered.reduce((sum, item) => {
+    return sum + (parseFloat(item['Gram giveaway']) || 0);
+  }, 0);
+  
+  const count = filltered.length;
+  
+  const average = count > 0 ? totalGramGiveaway / count : 0;
+  
+  return average;
+};
+
 
 export const getPerformanceData = async (
   startDate: string,
@@ -269,6 +288,7 @@ export const getPerformanceData = async (
 ) => {
   const machinePerformance = await readGoogleSheet("Machine Performance");
   const formattedData: Performance[] = formatData(machinePerformance!);
+  const gramGiveAway = getAverageGramgiveaway(formattedData, startDate, endDate)
   const dailyOutput = getDailyOutput(formattedData, startDate, endDate);
   const outPutPerSku = getOutputPerSku(formattedData, startDate, endDate);
   const dailyOutputByTeamleader = getDailyOutputByTeamleader(
@@ -285,6 +305,7 @@ export const getPerformanceData = async (
 
   return {
     dailyOutput,
+    gramGiveAway,
     dailyOutputByTeamleader,
     dailyEfficiency,
     dailyOutputByMachine,

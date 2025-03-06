@@ -3,15 +3,12 @@ import { MainNav } from "@/components/main-nav";
 import { UserNav } from "@/components/user-nav";
 import { createClient } from "@/utils/supabase";
 import { redirect } from "next/navigation";
+import { getUserData } from "@/lib/supabase/user";
 
 const Layout = async (props: PropsWithChildren) => {
-  const supabase = await createClient();
-  const {
-    data: { user },
-    error,
-  } = await supabase.auth.getUser();
+  const user = await getUserData()
 
-  if (error || !user) {
+  if (!user) {
     redirect("/auth/sign-in");
   }
 
@@ -21,7 +18,7 @@ const Layout = async (props: PropsWithChildren) => {
         <div className="flex h-16 items-center px-4">
           <MainNav className="mx-6" />
           <div className="ml-auto flex items-center space-x-4">
-            <UserNav />
+            <UserNav userData={user}/>
           </div>
         </div>
       </div>

@@ -16,6 +16,7 @@ export type Performance = {
   "Operational Loss": string;
   "Machine Defect Loss": string;
   "Product In Seal": string;
+  "Gram giveaway" : string
 };
 
 
@@ -31,7 +32,8 @@ export type Downtime = {
   To: string;
   Duration: string;
   "Downtime Type": "Scheduled" | "UnScheduled";
-  "Downtime Reason"?: string | undefined;
+  "Downtime Reason"?: string;
+  "Reason"?: string;
 };
 
 export interface DashboardOutputData {

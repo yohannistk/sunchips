@@ -2,6 +2,7 @@ import { getDailyDowntime, getDowntimeData } from "@/actions/downtime";
 import BarChart from "@/components/bar-chart";
 import { Chart } from "@/components/chart";
 import DateRangeFillter from "@/components/data-range-fillter";
+import ParetoChart from "@/components/pareto-chart";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ckeckDate, sumProperty } from "@/helpers";
 import React from "react";
@@ -45,7 +46,7 @@ const Downtime = async ({ searchParams }: PageProps) => {
     );
   }
 
-  const { dailyDowntime , downtimePerMachine, downtimeByType} = await getDowntimeData(startDate, endDate);
+  const { dailyDowntime , downtimePerMachine, downtimeByType, paretoChartForDowntime} = await getDowntimeData(startDate, endDate);
   
   return (
     <div>
@@ -115,7 +116,14 @@ const Downtime = async ({ searchParams }: PageProps) => {
                 title={"Daily Downtime"}
               />
             </div>
-            
+            <div className="col-span-4">
+              <ParetoChart
+                title="Pareto chart for Downtime"
+                barDatakey="value"
+                lineDataKey="cumulativePercentage"
+                paretoData={paretoChartForDowntime}
+              />
+            </div>
           </div>
         </div>
       </div>

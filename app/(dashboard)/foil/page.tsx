@@ -51,7 +51,13 @@ const FoilConsumption = async ({ searchParams }: PageProps) => {
         <h2 className="text-3xl mb-2 font-bold tracking-tight">
           Foil Consumption
         </h2>
+        
         <DateRangeFillter />
+        <p className="text-muted-foreground mt-10">
+            {startDate == endDate
+              ? `Foil Consumption for day ${startDate}`
+              : `Foil Consumption data between ${startDate} and ${endDate}`}
+          </p>
          {/* Metrics Section */}
          <div className="mt-4 w-1/2">
             <table className="w-full border-collapse">
@@ -78,11 +84,7 @@ const FoilConsumption = async ({ searchParams }: PageProps) => {
             </table>
           </div>
         <div className="mt-10">
-          <p className="text-muted-foreground">
-            {startDate == endDate
-              ? `Foil Consumption for day ${startDate}`
-              : `Foil Consumption data between ${startDate} and ${endDate}`}
-          </p>
+          
           <div className="grid gap-2 mt-4 grid-cols-1 md:grid-cols-2">
             <div className="">
               <BarChart

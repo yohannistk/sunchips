@@ -2,7 +2,7 @@ import { getPerformanceData } from "@/actions/performance";
 import ScheduleAttainment from "@/components/schedule-attainment";
 import BarChart from "@/components/bar-chart";
 import DateRangeFillter from "@/components/data-range-fillter";
-import { ckeckDate, sumProperty } from "@/helpers";
+import { ckeckDate, formatNumber, sumProperty } from "@/helpers";
 import React from "react";
 import BailerEfficiency from "@/components/bailer-efficiency";
 
@@ -49,7 +49,8 @@ const Performance = async ({ searchParams }: PageProps) => {
     dailyOutput,
     dailyOutputByTeamleader,
     dailyEfficiency,
-    outPutPerSku
+    outPutPerSku,
+    gramGiveAway
   } = await getPerformanceData(startDate, endDate);
 
   const totalOutputForSelectedInterval =
@@ -98,6 +99,14 @@ const Performance = async ({ searchParams }: PageProps) => {
                       {averageEfficiencyForSelectedInterval.toFixed(2)}%
                     </td>
                   </tr>
+                  <tr className="border-b">
+                    <td className="p-3 text-sm text-muted-foreground">
+                      Gram Giveaway
+                    </td>
+                    <td className="p-3 text-2xl font-bold">
+                      {formatNumber(gramGiveAway, 1)}%
+                    </td>
+                  </tr>
                 </tbody>
               </table>
           </div>
@@ -106,7 +115,7 @@ const Performance = async ({ searchParams }: PageProps) => {
           <div className="grid gap-4 mt-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-7">
             <div className="col-span-4">
               <BarChart
-                data={dailyOutput}
+                data={dailyOutput.length >  7 ? [{date : `${startDate} up to ${endDate}`, totalActualOutput : formatNumber(sumProperty(dailyOutput, "totalActualOutput"), 2)}] : dailyOutput}
                 xKey="date"
                 yKey="totalActualOutput"
                 title={"Output"}
