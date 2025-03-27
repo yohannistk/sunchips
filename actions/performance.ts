@@ -219,7 +219,7 @@ const getDailyOutputByMachine = (
   return listOfObjects;
 };
 
-const getDailyEfficiency = (
+const getAverageEfficiency = (
   formattedData: Performance[],
   startDate: string,
   endDate: string
@@ -230,9 +230,14 @@ const getDailyEfficiency = (
 
   const machineEfficiencies = _.mapValues(groupedByMachine, (machineData) => ({
     machine: machineData[0]["Packaging Machine"],
-    totalEfficiency: formatNumber(
+    averageEfficiency: formatNumber(
       _.meanBy(machineData, (row) =>
         parseFloat(row["Machine Efficiency"])
+      )
+    ),
+    averageActualEfficiency: formatNumber(
+      _.meanBy(machineData, (row) =>
+        parseFloat(row["Actual  Efficiency"])
       )
     ),
   }));
@@ -296,7 +301,7 @@ export const getPerformanceData = async (
     startDate,
     endDate
   );
-  const dailyEfficiency = getDailyEfficiency(formattedData, startDate, endDate);
+  const averageEfficiency = getAverageEfficiency(formattedData, startDate, endDate);
   const dailyOutputByMachine = getDailyOutputByMachine(
     formattedData,
     startDate,
@@ -307,7 +312,7 @@ export const getPerformanceData = async (
     dailyOutput,
     gramGiveAway,
     dailyOutputByTeamleader,
-    dailyEfficiency,
+    averageEfficiency,
     dailyOutputByMachine,
     outPutPerSku
   };

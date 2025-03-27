@@ -48,7 +48,7 @@ const Performance = async ({ searchParams }: PageProps) => {
     dailyOutputByMachine,
     dailyOutput,
     dailyOutputByTeamleader,
-    dailyEfficiency,
+    averageEfficiency,
     outPutPerSku,
     gramGiveAway
   } = await getPerformanceData(startDate, endDate);
@@ -56,8 +56,9 @@ const Performance = async ({ searchParams }: PageProps) => {
   const totalOutputForSelectedInterval =
     sumProperty(dailyOutput, "totalActualOutput") | 0;
   const averageEfficiencyForSelectedInterval =
-    (sumProperty(dailyEfficiency, "totalEfficiency") / dailyEfficiency.length) |
+    (sumProperty(averageEfficiency, "averageEfficiency") / averageEfficiency.length) |
     0;
+
 
   return (
     <div>
@@ -131,9 +132,10 @@ const Performance = async ({ searchParams }: PageProps) => {
             </div>
             <div className="col-span-4">
               <BarChart
-                data={dailyEfficiency}
+                data={averageEfficiency}
+                secondBarchartKey="averageActualEfficiency"
                 xKey="machine"
-                yKey="totalEfficiency"
+                yKey="averageEfficiency"
                 chartFormatter="PERCENT"
                 title={"Machine vs Efficiency"}
               />

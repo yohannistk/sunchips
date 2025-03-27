@@ -2,7 +2,7 @@
 
 
 import React, { useRef } from 'react';
-import {  Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Line, ComposedChart } from 'recharts';
+import {  Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Line, ComposedChart, LabelList } from 'recharts';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { Download } from "lucide-react";
 import {
@@ -80,7 +80,15 @@ const ParetoChart = ({ paretoData, barDatakey, lineDataKey, description, title }
         <ChartTooltip content={<ChartTooltipContent />} />
         <YAxis yAxisId="right" orientation="right"  />
         <Tooltip />
-        <Bar yAxisId="left" radius={5} fill="var(--color-primary)"  dataKey={barDatakey} name="Loss Value" />
+        <Bar yAxisId="left" radius={5} fill="var(--color-primary)"  dataKey={barDatakey} name="Loss Value" >
+        <LabelList
+              dataKey={barDatakey}
+              position="insideStart"
+              style={{ fill: "#ffffff" }}
+              
+            />
+        </Bar>
+        
         <Line
           yAxisId="right"
           type="monotone"

@@ -16,12 +16,14 @@ import {
 } from "@/components/ui/chart";
 import { ChartLegend, ChartLegendContent } from "@/components/ui/chart";
 import { ForwardedRef, forwardRef, LegacyRef } from "react";
+import { formatNumber } from "@/helpers";
 type DataItem = Record<string, any>;
 
 interface Props {
   data: DataItem[];
   xKey: string;
   yKey: string;
+  secondBarchartKey? : string;
   yFormatter?: (value: any) => string;
   xFormatter?: (value: any) => string;
   chartFormatter?: "PERCENT" | "KG" | "MINUTE";
@@ -36,13 +38,13 @@ const chartConfig = {
 
 export const Chart = forwardRef(
   (
-    { data, xKey, yKey, xFormatter, yFormatter, chartFormatter }: Props,
+    { data, xKey, yKey, xFormatter, yFormatter, chartFormatter, secondBarchartKey }: Props,
     ref: ForwardedRef<HTMLDivElement> | undefined
   ) => {
     return (
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] h-72 w-full"
+        className="min-h-[200px] h-80 w-full"
         ref={ref}
       >
         <BarChart accessibilityLayer data={data}>
@@ -66,6 +68,22 @@ export const Chart = forwardRef(
           />
           <CartesianGrid vertical={false} />
           <ChartTooltip content={<ChartTooltipContent />} />
+          { secondBarchartKey && (
+            <Bar dataKey={secondBarchartKey} fill="#60a5fa" radius={5}>
+            <LabelList
+              dataKey={secondBarchartKey}
+              position="insideStart"
+              style={{ fill: "#ffffff" }}
+              formatter={(value: number) =>
+                chartFormatter == "PERCENT"
+                  ? `${formatNumber(value, 0)}%`
+                  : chartFormatter == "MINUTE"
+                  ? `${formatNumber(value, 0)} Min`
+                  : `${formatNumber(value, 0)} Kg`
+              }
+            />
+          </Bar>
+          ) }
           <Bar dataKey={yKey} fill="var(--color-primary)" radius={5}>
             <LabelList
               dataKey={yKey}
@@ -73,13 +91,14 @@ export const Chart = forwardRef(
               style={{ fill: "#ffffff" }}
               formatter={(value: number) =>
                 chartFormatter == "PERCENT"
-                  ? `${value}%`
+                  ? `${formatNumber(value, 0)}%`
                   : chartFormatter == "MINUTE"
-                  ? `${value} Min`
-                  : `${value} Kg`
+                  ? `${formatNumber(value, 0)} Min`
+                  : `${formatNumber(value, 0)} Kg`
               }
             />
           </Bar>
+          
         </BarChart>
       </ChartContainer>
     );

@@ -16,7 +16,9 @@ export type Performance = {
   "Operational Loss": string;
   "Machine Defect Loss": string;
   "Product In Seal": string;
-  "Gram giveaway" : string
+  "Gram giveaway" : string,
+  "Actual Working Hour" : string;
+  "Actual  Efficiency" : string
 };
 
 
