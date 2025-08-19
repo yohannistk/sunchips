@@ -6,11 +6,11 @@ import { redirect } from "next/navigation";
 import { getUserData } from "@/lib/supabase/user";
 
 const Layout = async (props: PropsWithChildren) => {
-  const user = await getUserData()
+  // const user = await getUserData()
 
-  if (!user) {
-    redirect("/auth/sign-in");
-  }
+  // if (!user) {
+  //   redirect("/auth/sign-in");
+  // }
 
   return (
     <div className="hidden flex-col md:flex">
